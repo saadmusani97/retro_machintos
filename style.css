@@ -268,3 +268,78 @@ aside{top:calc(var(--head) + 4.1svh)}
  .end p{margin:.63em 0}
 }
 @media(max-width:1020px) and (orientation:landscape){#hint{left:32%}}
+
+/* Floating optical controls */
+header{background:none;backdrop-filter:none;box-shadow:none}
+.glass{
+ --wash:rgba(255,255,255,.22);
+ --gleam:#ffffff92;
+ --shade:#38210e20;
+ background:var(--rim,linear-gradient(transparent,transparent)) center/100% 100%,
+ radial-gradient(ellipse 38% 105% at var(--shine,22%) -20%,var(--gleam),transparent),
+ linear-gradient(155deg,#ffffff26,transparent 48%,#fff2),var(--wash);
+ border-radius:999px;
+ box-shadow:inset 0 1.3px 1px #ffffffe0,inset 1px 0 1px #fffb,inset -1px -1px 1px #fff9,
+ inset 0 -3px 5px var(--shade),0 0 0 .6px #3f2a161a,0 3px 5px #3416000b,0 9px 22px #38271314;
+ -webkit-backdrop-filter:blur(9px) saturate(155%);
+ backdrop-filter:blur(6px) saturate(155%) var(--bend,blur(0px))
+}
+nav.glass{left:54%;gap:0;padding:5px;--wash:#fff9ed55}
+nav a{padding:.8em clamp(11px,1.2vw,24px);border-radius:99px;opacity:.82}
+nav a:after{display:none}
+nav a:not(.active):hover{background:#fff3}
+.lens{position:absolute;left:0;top:5px;bottom:5px;border-radius:99px;pointer-events:none;
+ background:linear-gradient(160deg,#ffffffca,#fffc 22%,#ffffff65 70%,#fffb);
+ box-shadow:inset 0 1px 1px white,inset 0 -1px 2px #ffffffda,0 1px 3px #53301024,0 3px 8px #45331912;
+ transition:transform .45s cubic-bezier(.22,.86,.26,1.1),width .36s}
+.night .lens{background:linear-gradient(155deg,#ffffff5c,#ffffff17);box-shadow:inset 0 1px 1px #fffb,inset 0 -1px 2px #fff5,0 3px 10px #0002}
+#audio{padding:0 1.15em;height:clamp(39px,5.3svh,53px)}
+#tour{border-radius:99px;padding:.91em 1.35em}
+.buttons{gap:clamp(10px,1.1vw,25px)}
+#scroll span{border:none}
+#transport.glass,#customize.glass,#dismiss.glass,.night .glass,.parts .choices button.glass,#poses button.glass,#exitStudio.glass{
+ --wash:#10171991;--gleam:#ffffff45;--shade:#0005;
+ background-color:var(--wash);
+}
+#transport.glass,#customize.glass,#dismiss.glass{--wash:#0d1014df;color:white}
+#transport.glass,#dismiss.glass,#posterSave.glass,#exitStudio.glass,#download.glass,.choices button.glass,#poses button.glass,#credit button.glass,.action.glass{
+ background-image:var(--rim,linear-gradient(transparent,transparent)),radial-gradient(ellipse 40% 120% at var(--shine,25%) -20%,var(--gleam),transparent),linear-gradient(155deg,#ffffff1c,transparent 50%,#ffffff12);
+ background-color:var(--wash);border-color:transparent
+}
+#posterSave.glass,#download.glass,.action.glass{--wash:#fffaf0c9}
+.choices button.glass:is(:hover,[aria-pressed=true]),#print.glass,#again.glass,#credit button.glass:hover{
+ --wash:#171918e6;--gleam:#ffffff49;color:white
+}
+.parts .choices button.glass:is(:hover,[aria-pressed=true]),#poses button.glass:is(:hover,[aria-pressed=true]){
+ --wash:#fffaf0e6;--gleam:white;color:#171918
+}
+.glass:active:not(nav,#transport,span){transform:scale(.96)}
+@media(max-width:1250px){nav a{padding:.72em .69em}}
+@media(max-width:1000px){nav a{padding:.7em .57em}}
+@media(max-height:650px) and (orientation:landscape){
+ nav.glass{padding:3px}nav a{padding:.56em .58em}.lens{top:3px;bottom:3px}
+ #audio{height:34px;width:34px;padding:0;justify-content:center}
+ #tour{padding:.78em 1em}
+}
+@media(max-width:740px) and (orientation:landscape){
+ nav a{padding:.58em .46em}
+}
+@media(max-aspect-ratio:10/11),(max-width:740px) and (orientation:portrait){
+ :root{--head:clamp(96px,13svh,128px)}
+ nav.glass{left:50%;width:calc(100% - var(--pad) * 1.5);bottom:0;height:42%;padding:4px}
+ nav a{padding:0;line-height:1;display:grid;place-items:center;height:100%;flex:auto}
+ .lens{top:4px;bottom:4px}
+ #audio{height:36px;padding:0 1em}
+ #tour{padding:.84em 1em}
+}
+@media(max-width:370px) and (orientation:portrait){
+ #tour,#customize{padding:.78em .84em;gap:6px}
+}
+@media(prefers-reduced-transparency:reduce){
+ .glass{backdrop-filter:none;-webkit-backdrop-filter:none;--wash:#fff9ec}
+}
+@media(max-width:480px) and (orientation:landscape){
+ header{padding-inline:2vw}
+ .byline{max-width:4.5em}
+ nav a{font-size:11px;padding-inline:.33em}
+}

@@ -1,3 +1,4 @@
+import {alignLens} from './glass.js'
 import {pose,resize,pressKey,toyAction,imprint,anchor,posterImage,saveSheet,finish,writing} from './machine.js'
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 const reduced=matchMedia('(prefers-reduced-motion:reduce)')
@@ -380,7 +381,7 @@ function art(z,open,act,print,focus,arrival,now){
  $('#field').style.opacity=1-open*.76
  $('#poster').style.setProperty('--bg','rgb('+color.join(',')+')')
  $('#poster').style.color=dark?'#fff9e9':'#151510'
- $('header').style.setProperty('--header',dark?'#161c1df5':'rgba('+color.join(',')+',.9)')
+ $('header').classList.toggle('night',dark)
  $('header').style.color=dark?'#fff9e9':'#151510'
  const c=border;c.clearRect(0,0,w,h)
  const band=mob?Math.min(w*.062,h*.033):Math.min(w*.0368,h*.071)
@@ -429,11 +430,11 @@ function art(z,open,act,print,focus,arrival,now){
 function request(){if(!raf)raf=requestAnimationFrame(frame)}
 function read(){if(editing||touring)return;target=Math.min(4,Math.max(0,scrollY/step));request()}
 function layout(){
- w=innerWidth;h=innerHeight;pix.width=w;pix.height=h;const d=Math.min(devicePixelRatio,2);ribbon.width=w*d;ribbon.height=h*d;border.setTransform(d,0,0,d,0,0);mob=mobile.matches;chapter=-1;step=$('#overview').offsetHeight;resize(w,h);read()
+ w=innerWidth;h=innerHeight;pix.width=w;pix.height=h;const d=Math.min(devicePixelRatio,2);ribbon.width=w*d;ribbon.height=h*d;border.setTransform(d,0,0,d,0,0);mob=mobile.matches;chapter=-1;step=Math.max(1,$('#overview').offsetHeight);resize(w,h);read()
 }
 function frame(now){
  raf=0
- const dt=Math.min(68,now-time);time=now
+ const dt=Math.max(0,Math.min(68,now-time));time=now
  const speed=1-Math.exp(-dt/86),still=reduced.matches
  if(editing){studioFrame(now,dt,speed,still);return}
  if(touring){target=p=tourPosition(dt);now=elapsed*1000}
@@ -442,6 +443,7 @@ function frame(now){
  const cur=Math.round(p),z=still?cur:touring?p:Math.floor(p)+smooth(p<1?.025:.17,.85,p%1)
  if(chapter!==cur){
  chapter=cur;$('#poster').dataset.page=cur;links.forEach((a,i)=>{a.classList.toggle('active',i===cur);if(i===cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
+ alignLens()
  note([262,330,392,494,523][cur],.34)
  if(cur!==4)printed=false
  if(cur===2&&!touring)toyAction(0)
