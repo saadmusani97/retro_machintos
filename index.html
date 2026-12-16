@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Macintosh 128K — The 1984 Studio</title><meta name="description" content="Explore the 1984 Macintosh in 3D, create a custom poster, and send pixel art to a virtual ImageWriter. An independent tribute.">
+<link rel="icon" href="apple.svg"><link rel="preload" as="font" href="tight.ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header>
+<a class="brand" href="#overview"><span class="mark"></span>Apple Computer</a>
+<nav aria-label="Chapters"><a href="#overview">Overview</a><a href="#hardware">Hardware</a><a href="#playroom">Playroom</a><a href="#desktop">Desktop</a><a href="#legacy">Print</a></nav>
+<button id="audio" aria-pressed="false"><svg width="26" height="23" viewBox="0 0 26 23" stroke="currentColor" stroke-width="2.4"><path d="M2 9v5M7.5 5v13M13 1v21M18.5 6v11M24 9v5"/></svg><span>Sound off</span></button>
+</header>
+<main>
+<div id="poster">
+<div id="field"></div>
+<canvas id="ribbon" aria-hidden="true"></canvas>
+<div class="backtype" aria-hidden="true">128K</div>
+<canvas id="view" aria-label="Interactive 3D Macintosh exhibit"></canvas>
+<section class="copy intro">
+<div class="jp" lang="ja">マッキントッシュ</div>
+<h1><span>Macintosh<sup>®</sup></span><span>128K</span></h1>
+<div class="specs"><div>8 MHz<small>Processor</small></div><div>128 KB<small>Memory</small></div><div>400 KB<small>Floppy drive</small></div></div>
+<div class="buttons">
+<button class="primary" id="customize"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2.8 7v10L12 22l9.2-5V7zM3 7l9 5 9-5M12 12v10"/></svg>Open studio</button>
+<button id="tour"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="M10 7.5v9l7-4.5z"/></svg>Play tour</button>
+</div>
+</section>
+<aside lang="ja"><b>革新</b><b>未来</b></aside>
+<section class="copy parts">
+<div class="jp" lang="ja">本体</div><h2>Inside<br>the Mac.</h2>
+
+<div class="choices"><button data-part="0">Display</button><button data-part="1">Board</button><button data-part="2">Drive</button></div>
+<div id="feature" aria-live="polite"></div>
+<button id="inspect" class="action">Inspect in studio</button>
+</section>
+<section class="copy play">
+<div class="jp" lang="ja">遊び</div><h2>Mac <br>Playroom.</h2>
+<div class="choices" id="pick"><button data-item="0">Keys</button><button data-item="1">Disks</button><button data-item="2">Mouse</button></div>
+<p id="tip" aria-live="polite"></p>
+<button class="action" id="demo"></button>
+</section>
+<section class="copy desk">
+<div class="jp" lang="ja">画面</div><h2>One bit. <br>Two colors.</h2>
+<p>Draw with black and white pixels, or start with a stamp. Send your image to the printer when you’re ready.</p>
+<div class="choices"><button id="pen" aria-pressed="true">Pencil</button><button id="erase">Eraser</button><button id="clear">Clear</button><button id="print">Print</button></div>
+<div id="stamps" aria-label="Drawing stamps"><span>Stamps</span><button data-stamp="0" aria-label="Stamp a pixel heart"></button><button data-stamp="1" aria-label="Stamp a happy Mac"></button><button data-stamp="2" aria-label="Stamp a star"></button><button data-stamp="3" aria-label="Stamp a paper plane"></button></div>
+</section>
+<div id="drawing"><div class="menubar"><img src="apple.svg" alt=""><button id="undo">Undo</button><button id="redo">Redo</button><button id="invert">Invert</button><button id="save">Save</button></div>
+<div id="window"><div class="titlebar"><strong>Untitled</strong></div><canvas id="pad" width="320" height="165" aria-label="One-bit drawing canvas"></canvas></div>
+</div>
+<section class="copy end">
+<div class="jp" lang="ja">印刷</div><h2>Signed. <br>Printed.</h2>
+<p id="paperText"></p>
+<form id="credit"><input aria-label="Signature on print" id="signature" maxlength="22" placeholder="Sign your print" autocomplete="off"><button type="submit">Sign</button></form>
+<div class="choices"><button id="again" type="button">Print again</button><button id="back">Draw</button><button id="savePrint">Save print</button></div><button class="restart action">Replay experience</button>
+</section>
+<div id="touch" role="button" tabindex="0" aria-label="Spin the Macintosh"></div>
+<div id="hint"><svg width="30" height="20" viewBox="0 0 30 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 15C-4 14 0 5 15 5S34 14 18 15M21 11l-4 4 4 4"/></svg>Drag to spin</div>
+<div class="partsPin" aria-hidden="true"><i></i><span></span></div>
+<canvas id="pixels" aria-hidden="true"></canvas><footer>
+<button id="scroll"><span><svg width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v17M3 12l7 7 7-7"/></svg></span><b>Scroll to explore</b></button>
+<div class="barcode"><div></div> M0001 &nbsp;·&nbsp; 1984 </div>
+</footer>
+<div id="transport" hidden>
+<button id="pause" aria-label="Pause tour">Ⅱ</button>
+<span id="timer">0:00</span><input id="seek" type="range" min="0" max="36" step=".01" value="0" aria-label="Tour position"><span>0:36</span>
+<button id="exitTour" aria-label="Exit tour">×</button></div>
+<div id="studio" hidden role="dialog" aria-modal="true" aria-label="Macintosh studio">
+<div class="studioTop"><div><span class="mark"></span>Macintosh Studio</div><button id="exitStudio" aria-label="Close studio">×</button></div>
+<div id="orbit" aria-label="Rotate the model" tabindex="0"></div>
+<div id="config">
+<div class="sub">Macintosh 128K</div><h2 id="finish">Classic.</h2>
+<div id="colors" aria-label="Concept finishes">
+<button style="--chip:#ded3ba" aria-label="Classic" aria-pressed="true"></button>
+<button style="--chip:#54606c" aria-label="Graphite"></button>
+<button style="--chip:#de6540" aria-label="Persimmon"></button>
+<button style="--chip:#70a5a1" aria-label="Lagoon"></button>
+<button style="--chip:#ac9dcc" aria-label="Iris"></button>
+</div>
+<div class="rangePair"><label for="split">Disassemble</label><input type="range" id="split" min="0" max="100" value="0"></div>
+<div class="rangePair"><label for="zoom">Zoom</label><input type="range" id="zoom" min="70" max="155" value="100"></div>
+<div id="poses"><button id="auto" aria-pressed="false">Auto spin</button><button id="reset">Reset</button></div>
+<button id="posterSave" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v5h16v-5M12 3v12M7 10l5 5 5-5"/></svg>Save poster</button>
+</div>
+<div id="studioHint">Drag to rotate</div>
+<div id="studioMeta">Independent tribute · Concept finishes</div>
+</div>
+</div>
+<div id="overview"></div><div id="hardware"></div><div id="playroom"></div><div id="desktop"></div><div id="legacy"></div>
+</main>
+<dialog id="preview">
+<div class="exportPanel">
+<button id="dismiss" aria-label="Close preview">×</button>
+<img id="exported" alt="">
+<div id="saveRow"><span id="dimensions"></span><a id="download" class="primary" download>Download PNG</a></div>
+</div></dialog>
+<script type="module" src="site.js"></script></body></html>
