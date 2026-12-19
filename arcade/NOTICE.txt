@@ -1,0 +1,6 @@
+EmulatorJS 4.2.3, https://github.com/EmulatorJS/EmulatorJS/tree/v4.2.3
+Distributed with source in engine.js (emulator, nipplejs, storage, gamepad, GameManager and compression), emulator.css and compression/extract7z.js. See LICENSE.txt.
+Mupen64Plus-Next 4.2.3 package @emulatorjs/core-mupen64plus_next.
+Source https://github.com/EmulatorJS/mupen64plus-libretro-nx
+Build https://github.com/EmulatorJS/build
+Game data is separate from the emulator. All game rights belong to their respective owners.

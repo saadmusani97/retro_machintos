@@ -11,8 +11,9 @@
 <span class="byline">Made by Saad</span>
 </div>
 <nav aria-label="Chapters"><a href="#overview">Overview</a><a href="#hardware">Hardware</a><a href="#playroom">Playroom</a><a href="#desktop">Desktop</a><a href="#legacy">Print</a></nav>
-<button id="audio" aria-pressed="false"><svg width="26" height="23" viewBox="0 0 26 23" stroke="currentColor" stroke-width="2.4"><path d="M2 9v5M7.5 5v13M13 1v21M18.5 6v11M24 9v5"/></svg><span>Sound off</span></button>
-</header>
+<div class="utility"><button id="playGames" class="glass" aria-label="Play games" aria-haspopup="dialog"><svg viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3h10q4 0 5 6l1 6q0 5-5 1l-2-2H9l-2 2q-5 4-5-1l1-6q1-6 5-6Z"/><path d="M6 9h5M8.5 6.5v5M16 10h.3M19 7.5h.3"/></svg>Play</button>
+<button id="audio" aria-label="Sound" aria-pressed="false"><svg width="26" height="23" viewBox="0 0 26 23" stroke="currentColor" stroke-width="2.4"><path d="M2 9v5M7.5 5v13M13 1v21M18.5 6v11M24 9v5"/></svg><span>Sound off</span></button>
+</div></header>
 <main>
 <div id="poster">
 <div id="field"></div>
@@ -91,6 +92,23 @@
 </div>
 <div id="overview"></div><div id="hardware"></div><div id="playroom"></div><div id="desktop"></div><div id="legacy"></div>
 </main>
+<dialog id="arcade" aria-label="Play games">
+<div id="shelf">
+<div class="arcTop"><div><span class="mark"></span>Macintosh Arcade</div><button class="glass" id="leaveGames" aria-label="Close arcade">×</button></div>
+<div class="rack">
+<div class="arcTitle"><div class="flag">ゲーム</div><h2>Press play.</h2><p>Choose a cartridge</p></div>
+<div class="cartridges">
+<button data-game="mario" aria-label="Play Super Mario 64"><canvas width="720" height="478" aria-hidden="true"></canvas><span><strong>Super Mario 64</strong><i></i></span></button>
+<button data-game="doom" aria-label="Play Doom 64"><canvas width="720" height="478" aria-hidden="true"></canvas><span><strong>Doom 64</strong><i></i></span></button>
+</div></div>
+<div class="arcFoot"><span>Made by Saad</span><b></b><span>Nintendo 64</span></div>
+</div>
+<div id="cabinet" hidden>
+<div class="arcTop"><div id="gameTitle"></div><button class="glass" id="eject">⏏　Eject</button></div>
+<div id="bay"><div id="bootStatus" role="status"></div></div>
+<div id="keys"><span><kbd>Enter</kbd> Start</span><span><kbd>← ↑ ↓ →</kbd> Move</span><span><kbd>X</kbd> A</span><span><kbd>C</kbd> B</span><span><kbd>Z</kbd> Trigger</span><span><kbd>I J K L</kbd> C buttons</span><span><kbd>Q E</kbd> L / R</span></div>
+</div>
+</dialog>
 <dialog id="preview">
 <div class="exportPanel">
 <button id="dismiss" aria-label="Close preview">×</button>

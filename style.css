@@ -343,3 +343,102 @@ nav a:not(.active):hover{background:#fff3}
  .byline{max-width:4.5em}
  nav a{font-size:11px;padding-inline:.33em}
 }
+
+/* Arcade */
+.utility,#playGames,.arcTop,.arcTop>div,.arcFoot,#keys,.cartridges,.cartridges button span{display:flex;align-items:center}
+.utility{gap:10px}
+#playGames{height:clamp(39px,5.3svh,53px);padding:0 1.15em;gap:7px;font:700 14px -apple-system,BlinkMacSystemFont,Arial,sans-serif;--wash:#191817e8;--gleam:#fff5;color:white}
+#playGames svg{width:21px}
+#playGames:hover{--wash:#bd3217;transform:translateY(-2px)}
+@media(max-width:1150px){#audio span{display:none}#audio{padding:0;width:40px;justify-content:center}}
+@media(max-width:900px){#playGames{padding:0 .8em}.utility{gap:6px}}
+@media(max-width:860px) and (orientation:landscape){nav.glass{left:50%}nav a{font-size:12px}}
+@media(max-width:740px) and (orientation:landscape){#playGames{height:34px;font-size:0;padding:0 8px;gap:0}}
+@media(max-aspect-ratio:10/11),(max-width:740px) and (orientation:portrait){#playGames{height:36px}#audio{width:36px}}
+@media(max-width:360px){#playGames{padding:0 8px;font-size:13px}#playGames svg{display:none}}
+body.playing{overflow:hidden}
+#arcade{margin:0;border:0;padding:0;max-width:none;max-height:none;width:100%;height:100dvh;background:#101011;color:#fff8e9;overflow:hidden}
+#arcade::backdrop{background:#070709}
+#shelf,#cabinet{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
+.arcTop,.arcFoot{justify-content:space-between;padding:clamp(10px,2.5vh,30px) var(--pad);position:relative;z-index:2}
+.arcTop>div{font:800 clamp(18px,1.65vw,27px) Tight;letter-spacing:-.03em;gap:.42em}
+#leaveGames,#eject{height:40px;background-color:#fff1;font-size:25px;--gleam:#fff4}
+#leaveGames{width:40px}
+#eject{padding:0 20px;font:600 15px Arial}
+#bay{position:relative;background:#000}
+#bay iframe{width:100%;height:100%;display:block;border:0}
+#bootStatus{position:absolute;inset:0;z-index:1;display:grid;place-content:center;justify-items:center;background:#080809;font:16px Mono;gap:24px;padding:20px;text-align:center}
+.ready #bootStatus{display:none}
+#keys{justify-content:center;flex-wrap:wrap;gap:14px 24px;padding:20px 10px;font-size:14px}
+kbd{font:13px Mono;background:#ffffff21;box-shadow:0 2px #fff5;border-radius:5px;padding:4px 6px;margin-right:3px}
+.rack{text-align:center;align-self:center}
+.cartridges{justify-content:center;gap:5vw}
+.cartridges button{width:min(40vw,52vh,490px)}
+.cartridges canvas{width:100%;display:block}
+.cartridges button span{justify-content:space-between;font:800 clamp(19px,2vw,36px) Tight}
+@media(max-width:750px),(max-height:480px){#keys{font-size:12px;gap:10px;padding:10px}#keys span:nth-child(n+6){display:none}.arcTop{padding:6px 4vw}}
+#shelf{
+ --stripes:linear-gradient(90deg,#d02b17 20%,#f56915 20% 40%,#f7ba1a 40% 60%,#149281 60% 80%,#165456 80%);
+ background:radial-gradient(ellipse 48% 56% at 25% 55%,#145e616b,transparent),radial-gradient(ellipse 48% 56% at 76% 55%,#aa371f55,transparent),#111313;
+ isolation:isolate
+}
+#shelf:before,#shelf:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none}
+#shelf:before{background:url(grain.png);opacity:.07}
+#shelf:after{background:repeating-linear-gradient(transparent 0 3px,#0002 3px 4px);mask-image:linear-gradient(transparent,#000,transparent)}
+.arcFoot{font:clamp(12px,1vw,16px) Mono;text-transform:uppercase;letter-spacing:.05em}
+.arcFoot b{background:var(--stripes);height:12px;width:92px}
+.arcTitle h2{transform:none;font-size:min(10.5vw,13svh);letter-spacing:-.052em;line-height:1;margin:0}
+.flag{font:900 clamp(16px,2.7svh,30px) JP;display:flex;align-items:center;justify-content:center;gap:.4em}
+.flag:before{content:'';width:.72em;height:.72em;border-radius:50%;background:#ed4824}
+.arcTitle p{margin:1.5svh auto 4.5svh;font:clamp(12px,1.55svh,17px) Mono;letter-spacing:.09em;text-transform:uppercase;color:#fbf3dccc}
+.cartridges{perspective:1400px}
+.cartridges button{--angle:-5deg;--accent:#ffc139;position:relative;outline-offset:9px}
+.cartridges button+button{--angle:5deg;--accent:#ff5029}
+.cartridges canvas{filter:drop-shadow(0 18px 12px #0009);transform:rotate(var(--angle));transition:transform .45s cubic-bezier(.19,.86,.16,1),filter .45s}
+.cartridges button span{margin:4.5svh 3% 0;letter-spacing:-.035em}
+.cartridges i{display:grid;place-items:center;width:1.7em;height:1.7em;border:1px solid #fff7;border-radius:100%;transition:.3s;font:500 .82em Arial}
+.cartridges i:before{content:'';border-left:.5em solid;border-bottom:.32em solid transparent;border-top:.32em solid transparent;margin-left:.09em}
+.cartridges button:is(:hover,:focus-visible) canvas{transform:translateY(-4%) scale(1.055);filter:drop-shadow(0 26px 15px #000a) brightness(1.1)}
+.cartridges button:is(:hover,:focus-visible) i{color:#151515;background:var(--accent);border-color:transparent}
+#arcade[open]{animation:power .69s both}
+#arcade.shut{animation:powerOff .69s both}
+#arcade.shut::backdrop{animation:arcFade .67s reverse both}
+@keyframes arcFade{from{opacity:0}to{opacity:1}}
+@keyframes power{0%{transform:scale(.01,.004);filter:brightness(6)}34%{transform:scale(.96,.004);filter:brightness(8)}78%{transform:scale(1,1);filter:brightness(1.35)}100%{transform:none;filter:none}}
+@keyframes powerOff{0%{transform:scale(1);filter:brightness(1)}52%{transform:scale(1,.005);filter:brightness(8)}80%{transform:scale(.01,.005);filter:brightness(10)}100%{opacity:0;transform:scale(.001)}}
+#shelf .arcTitle{animation:revealTitle .78s .25s both}
+@keyframes revealTitle{from{clip-path:inset(50% 0);transform:scale(1.28)}to{clip-path:inset(0);transform:none}}
+.cartridges button{animation:insertCart .87s .38s cubic-bezier(.18,.81,.22,1) backwards}
+.cartridges button+button{animation-delay:.52s}
+@keyframes insertCart{from{transform:translateY(50vh) rotateX(-70deg) rotate(calc(var(--angle) * 4));opacity:0}}
+#cabinet{background:#090909}
+#bootStatus:before{content:'';width:144px;height:10px;background:linear-gradient(90deg,#db3b1c 20%,#f46c15 20% 40%,#ffc335 40% 60%,#17a28f 60% 80%,#165456 80%);animation:loadCart 1s infinite alternate ease-in-out}
+#bootStatus.fault:before{animation:none}
+@keyframes loadCart{from{clip-path:inset(0 95% 0 0)}to{clip-path:inset(0)}}
+.ready iframe{animation:power .49s both}
+#cabinet.eject{animation:powerOff .48s both}
+#bootStatus canvas{width:min(44vw,36vh,340px);grid-row:1;filter:drop-shadow(0 15px 18px #000);animation:slot 1.42s both}
+#bootStatus:before{grid-row:2}
+@keyframes slot{
+ 0%{transform:perspective(720px) translateZ(215px) rotateY(75deg) rotateZ(-25deg);opacity:0}
+ 42%,65%{transform:perspective(720px);opacity:1;clip-path:inset(0)}
+ 100%{transform:translateY(100%);clip-path:inset(0 0 100% 0)}
+}
+@media(max-width:420px){#keys span:nth-child(5){display:none}}
+@media(max-aspect-ratio:4/5){
+ .arcTitle h2{font-size:min(15vw,8svh)}
+ .arcTitle p{margin:1svh auto 2.8svh}
+ .cartridges{flex-direction:column;gap:3.5svh}
+ .cartridges button{width:min(65vw,32svh);font-size:16px}
+ .cartridges button span{margin:1.5svh 0 0;font-size:min(5vw,2.5svh)}
+ .arcFoot b{width:60px;height:8px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .flag,.arcFoot,.arcTitle p{display:none}
+ .arcTitle h2{font-size:12vh;margin-bottom:4vh}
+ .cartridges button{width:min(35vw,59vh)}
+ .cartridges button span{font-size:16px;margin-top:4vh}
+ #keys{display:none}
+}
+@media(pointer:coarse){#keys{display:none}}
+@media(prefers-reduced-motion:reduce){#arcade,#arcade *,#arcade::backdrop,#arcade *:before{animation:none!important;transition:none!important}}

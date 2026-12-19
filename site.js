@@ -1,3 +1,4 @@
+import {enablePlay} from './arcade.js'
 import {alignLens} from './glass.js'
 import {pose,resize,pressKey,toyAction,imprint,anchor,posterImage,saveSheet,finish,writing} from './machine.js'
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
@@ -133,7 +134,7 @@ function play(){
 }
 $('#demo').onclick=play
 addEventListener('keydown',e=>{
- if(!preview.open&&!touring&&!editing&&chapter===2&&toy===0&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.key.length===1&&e.key!==' '&&!e.repeat)hit(pressKey(0,0,e.key.toUpperCase()))
+ if(!$('#arcade').open&&!preview.open&&!touring&&!editing&&chapter===2&&toy===0&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.key.length===1&&e.key!==' '&&!e.repeat)hit(pressKey(0,0,e.key.toUpperCase()))
 })
 function move(e){
  const b=touch.getBoundingClientRect()
@@ -434,6 +435,7 @@ function layout(){
 }
 function frame(now){
  raf=0
+ if($('#arcade').open)return
  const dt=Math.max(0,Math.min(68,now-time));time=now
  const speed=1-Math.exp(-dt/86),still=reduced.matches
  if(editing){studioFrame(now,dt,speed,still);return}
@@ -541,3 +543,5 @@ addEventListener('scroll',read,{passive:true})
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){tx=e.clientX/w-.5;ty=e.clientY/h-.5}})
 reduced.onchange=request
 layout();select(0)
+
+enablePlay({before:endTour,after:layout,sound:note})
