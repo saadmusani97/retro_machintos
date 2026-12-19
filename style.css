@@ -362,9 +362,6 @@ body.playing{overflow:hidden}
 #shelf,#cabinet{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
 .arcTop,.arcFoot{justify-content:space-between;padding:clamp(10px,2.5vh,30px) var(--pad);position:relative;z-index:2}
 .arcTop>div{font:800 clamp(18px,1.65vw,27px) Tight;letter-spacing:-.03em;gap:.42em}
-#leaveGames,#eject{height:40px;background-color:#fff1;font-size:25px;--gleam:#fff4}
-#leaveGames{width:40px}
-#eject{padding:0 20px;font:600 15px Arial}
 #bay{position:relative;background:#000}
 #bay iframe{width:100%;height:100%;display:block;border:0}
 #bootStatus{position:absolute;inset:0;z-index:1;display:grid;place-content:center;justify-items:center;background:#080809;font:16px Mono;gap:24px;padding:20px;text-align:center}
@@ -400,9 +397,9 @@ kbd{font:13px Mono;background:#ffffff21;box-shadow:0 2px #fff5;border-radius:5px
 .cartridges i:before{content:'';border-left:.5em solid;border-bottom:.32em solid transparent;border-top:.32em solid transparent;margin-left:.09em}
 .cartridges button:is(:hover,:focus-visible) canvas{transform:translateY(-4%) scale(1.055);filter:drop-shadow(0 26px 15px #000a) brightness(1.1)}
 .cartridges button:is(:hover,:focus-visible) i{color:#151515;background:var(--accent);border-color:transparent}
-#arcade[open]{animation:power .69s both}
-#arcade.shut{animation:powerOff .69s both}
-#arcade.shut::backdrop{animation:arcFade .67s reverse both}
+#arcade[open] #phosphor{animation:power .72s .12s both}
+#arcade.shut #phosphor{animation:powerOff .65s both}
+#arcade.shut::backdrop,#arcade.shut{animation:arcFade .35s .72s reverse both}
 @keyframes arcFade{from{opacity:0}to{opacity:1}}
 @keyframes power{0%{transform:scale(.01,.004);filter:brightness(6)}34%{transform:scale(.96,.004);filter:brightness(8)}78%{transform:scale(1,1);filter:brightness(1.35)}100%{transform:none;filter:none}}
 @keyframes powerOff{0%{transform:scale(1);filter:brightness(1)}52%{transform:scale(1,.005);filter:brightness(8)}80%{transform:scale(.01,.005);filter:brightness(10)}100%{opacity:0;transform:scale(.001)}}
@@ -410,7 +407,6 @@ kbd{font:13px Mono;background:#ffffff21;box-shadow:0 2px #fff5;border-radius:5px
 @keyframes revealTitle{from{clip-path:inset(50% 0);transform:scale(1.28)}to{clip-path:inset(0);transform:none}}
 .cartridges button{animation:insertCart .87s .38s cubic-bezier(.18,.81,.22,1) backwards}
 .cartridges button+button{animation-delay:.52s}
-@keyframes insertCart{from{transform:translateY(50vh) rotateX(-70deg) rotate(calc(var(--angle) * 4));opacity:0}}
 #cabinet{background:#090909}
 #bootStatus:before{content:'';width:144px;height:10px;background:linear-gradient(90deg,#db3b1c 20%,#f46c15 20% 40%,#ffc335 40% 60%,#17a28f 60% 80%,#165456 80%);animation:loadCart 1s infinite alternate ease-in-out}
 #bootStatus.fault:before{animation:none}
@@ -425,20 +421,53 @@ kbd{font:13px Mono;background:#ffffff21;box-shadow:0 2px #fff5;border-radius:5px
  100%{transform:translateY(100%);clip-path:inset(0 0 100% 0)}
 }
 @media(max-width:420px){#keys span:nth-child(5){display:none}}
-@media(max-aspect-ratio:4/5){
- .arcTitle h2{font-size:min(15vw,8svh)}
- .arcTitle p{margin:1svh auto 2.8svh}
- .cartridges{flex-direction:column;gap:3.5svh}
- .cartridges button{width:min(65vw,32svh);font-size:16px}
- .cartridges button span{margin:1.5svh 0 0;font-size:min(5vw,2.5svh)}
- .arcFoot b{width:60px;height:8px}
+/* The arcade surface has a fixed logical resolution. The camera projects
+   the surface as a unit, so zooming never resizes or resets the player. */
+#arcade{
+ background:radial-gradient(ellipse at 50% 44%,#55574d 0%,#292e2e 53%,#151919 100%);
+ overflow:clip
 }
-@media(max-height:520px) and (orientation:landscape){
- .flag,.arcFoot,.arcTitle p{display:none}
- .arcTitle h2{font-size:12vh;margin-bottom:4vh}
- .cartridges button{width:min(35vw,59vh)}
- .cartridges button span{font-size:16px;margin-top:4vh}
- #keys{display:none}
+#arcade[open]:not(.shut){animation:arcFade .32s both}
+.arcBands{position:absolute;top:41%;width:100%;height:17%;background:linear-gradient(#bf371e 20%,#f1741e 20% 40%,#ecae26 40% 60%,#148070 60% 80%,#0b4746 80%);opacity:.78;mask-image:linear-gradient(90deg,#000,transparent 44%,transparent 56%,#000)}
+#arcade:before{content:'';position:absolute;inset:0;background:url(grain.png);opacity:.08;pointer-events:none}
+#arcade #view{position:absolute;z-index:1}
+#tube{pointer-events:auto;position:absolute;top:0;left:0;width:880px;height:660px;transform-origin:0 0;overflow:hidden;border-radius:8% / 10%;background:#020605;z-index:2;isolation:isolate}
+#tube:after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 24px 6px #000a,inset 1px 1px 3px #fff5;background:linear-gradient(122deg,#fff2,transparent 28%,transparent 75%,#b4e9ff0a),repeating-linear-gradient(transparent 0 3px,#0001 3px 4px);z-index:3}
+#phosphor,#shelf,#cabinet,#bay{width:100%;height:100%}
+#cabinet{display:block}
+.arcTools{position:absolute;inset:clamp(9px,2svh,28px) 0 auto;display:flex;justify-content:center;gap:8px;z-index:4}
+.arcTools button.glass{height:40px;background-color:#121516dc;color:#fff;--gleam:#fff3;font:600 14px -apple-system,BlinkMacSystemFont,Arial,sans-serif;padding:0 19px;transition:transform .25s}
+.arcTools button:hover{transform:translateY(-2px)}
+.arcTools #leaveGames{font:24px Arial;padding:0;width:40px}
+.inGame #leaveGames,#arcade:not(.inGame) :is(#eject,#deck){display:none}
+#arcade.shut .arcTools{opacity:0;pointer-events:none}
+#deck{position:absolute;bottom:2.2%;z-index:4;left:50%;transform:translateX(-50%);width:max-content;max-width:97%;color:#fff;display:flex;align-items:center;justify-content:center;background:#141617ee;box-shadow:inset 0 1px 1px #fff5,0 8px 30px #0003;border-radius:33px;padding:13px 22px;gap:24px}
+#gameTitle{font:800 18px Tight;white-space:nowrap}
+#keys{padding:0;gap:20px;font-size:14px;flex-wrap:nowrap}
+#keys span{white-space:nowrap}
+#shelf .arcTop,#shelf .arcFoot{padding:26px 58px}
+#shelf .arcTop>div{font-size:26px}
+#shelf .arcFoot{font-size:19px}
+#shelf .arcTitle h2{font-size:96px}
+#shelf .flag{font-size:22px}
+#shelf .arcTitle p{margin:7px auto 27px;font-size:21px}
+#shelf .cartridges{gap:54px}
+#shelf .cartridges button{width:342px}
+#shelf .cartridges button span{font-size:31px;margin:23px 1% 0}
+#shelf .cartridges i{font-size:25px}
+#bootStatus{font-size:25px}
+#bootStatus canvas{width:350px}
+@keyframes insertCart{from{transform:translateY(375px) rotateX(-70deg) rotate(calc(var(--angle) * 4));opacity:0}}
+@media(max-width:1000px){#gameTitle{display:none}#keys{gap:12px}}
+@media(max-width:760px){#keys span:nth-child(n+6){display:none}}
+@media(max-width:520px){#keys{font-size:12px;gap:9px}#keys span:nth-child(n+5){display:none}#deck{padding:12px 13px}}
+@media(max-height:525px) and (orientation:landscape){
+ .arcTools{inset:12px auto auto 12px;flex-direction:column}
+ .arcTools button.glass{font-size:12px;padding:0 10px;height:34px}
+ #arcade #deck{display:none}
 }
-@media(pointer:coarse){#keys{display:none}}
+@media(pointer:coarse){
+ #arcade #deck{display:none}
+ #bay iframe{width:528px;height:396px;transform-origin:0 0;scale:1.6666667}
+}
 @media(prefers-reduced-motion:reduce){#arcade,#arcade *,#arcade::backdrop,#arcade *:before{animation:none!important;transition:none!important}}

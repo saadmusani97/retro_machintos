@@ -589,3 +589,22 @@ export function pose({cx,cy,scale,rx,ry,rz,open,part,screen,end,off,extras,zoom}
  exhibit(extras);renderStudio()
 }
 export {hello as writing}
+
+// The same physical CRT as the tour. Project its local axes into CSS pixels
+// with the orthographic camera so pointer input stays on the moving glass.
+const tubeCorner=new T.Vector3()
+export function arcadePose({x,y,width,pitch,yaw},panel){
+ const unit=width/2.8
+ // Offset the rig so the centre of the glass, rather than its base, is targeted.
+ const origin=tubeCorner.set(0,.645,2.03).applyEuler(rig.rotation.set(pitch,yaw,0))
+ pose({cx:(x-unit*origin.x)/innerWidth,cy:(y+unit*origin.y)/innerHeight,
+  scale:unit*10/innerHeight,rx:pitch,ry:yaw,rz:0,off:0,zoom:0,open:0,screen:1,
+  extras:{still:true,locked:true,boot:1,fx:1,now:0,clock:0,toyScale:0,printScale:0,toy:0}})
+ function sample(u,v){
+  tubeCorner.set(u,v,0)
+  monitor.localToWorld(tubeCorner).project(camera)
+  return [(1+tubeCorner.x)*innerWidth/2,(1-tubeCorner.y)*innerHeight/2]
+ }
+ const [left,top]=sample(-1.4,1.05),right=sample(1.4,1.05),bottom=sample(-1.4,-1.05)
+ panel.style.transform='matrix('+[(right[0]-left)/880,(right[1]-top)/880,(bottom[0]-left)/660,(bottom[1]-top)/660,left,top].join(',')+')'
+}

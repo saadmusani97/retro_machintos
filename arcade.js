@@ -1,3 +1,4 @@
+import {openMac,sceneMac,pullBack,releaseMac} from './arcade-camera.js'
 import {drawCartridge} from "./cartridges.js"
 const $=s=>document.querySelector(s)
 const room=$('#arcade'),cabinet=$('#cabinet'),library=$('#shelf'),status=$('#bootStatus'),bay=$('#bay')
@@ -20,6 +21,7 @@ export function enablePlay({before,after,sound}){
    for(const b of room.querySelectorAll('[data-game]'))drawCartridge(b.querySelector('canvas'),b.dataset.game==='doom')
    library.dataset.drawn='true'
   }
+  openMac()
   sound(196,.2);sound(294,.32,.09);sound(392,.48,.18)
  }
  async function exit(){
@@ -34,10 +36,13 @@ export function enablePlay({before,after,sound}){
    frame.remove();frame=null;window.arcadeSession=null
    cabinet.hidden=true;library.hidden=false
    cabinet.classList.remove('eject','ready')
-   selected.focus()
+   sceneMac(false)
+   selected.focus({preventScroll:true})
   }else{
    room.classList.add('shut')
-   await wait(720)
+   pullBack()
+   await wait(1070)
+   releaseMac()
    room.close();room.classList.remove('shut')
    document.body.classList.remove('playing')
    after()
@@ -78,6 +83,7 @@ export function enablePlay({before,after,sound}){
    sound(146,.28);sound(440,.2,.16)
    $('#gameTitle').textContent=title
    library.hidden=true;cabinet.hidden=false
+   sceneMac(true)
    cabinet.dataset.cart=game
    status.textContent='Starting '+title
    status.classList.remove('fault')
@@ -92,7 +98,7 @@ export function enablePlay({before,after,sound}){
    frame.srcdoc='<!doctype html><html><head><link rel="stylesheet" href="'+asset('emulator.css')+'"><style>html,body,#game{margin:0;width:100%;height:100%;background:black;overflow:hidden}</style></head><body><div id="game"></div><script src="'+asset('engine.js')+'"><\/script><script src="'+asset('boot.js')+'"><\/script></body></html>'
    bay.append(frame)
    timer=setTimeout(error,60000)
-   $('#eject').focus()
+   $('#eject').focus({preventScroll:true})
   }
  }
 }
